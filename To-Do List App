@@ -1,0 +1,98 @@
+import tkinter
+from tkinter import*
+import tkinter.messagebox as messagebox
+from tkinter import PhotoImage
+
+root=Tk()
+root.geometry("1000x1000")
+
+root.title("TO DO LIST")
+def add_task():
+    
+    task = Entry_task.get().strip()
+    if task:
+        todo_box.insert(tkinter.END, task)
+        Entry_task.delete(0, tkinter.END)
+      
+    else:
+            messagebox.showinfo("todo list","please assign a task above to add in the listbox")
+
+def delete_task():
+   
+    try:
+        index = todo_box.curselection()[0]
+        todo_box.delete(index)
+    except IndexError:
+        pass
+def save_tasks():
+    messagebox.showinfo("todo list","your tasks are saved successfully")
+    with open("tasks.txt","w")as f:
+        tasks=todo_box.get(0,tkinter.END)
+        for task in tasks:
+            f.write(task+"\n")
+def sort_task():
+    tasks = todo_box.get(0, END)
+    tasks = sorted(tasks, key=lambda x: x.lower())
+    todo_box.delete(0, END)
+    
+    
+    for task in tasks:
+        todo_box.insert(END, task)
+
+def mark_as_complete():
+    try:
+        index = todo_box.curselection()[0]
+        todo_box.itemconfig(index, {'bg': 'green'})
+    except IndexError:
+        messagebox.showwarning("Warning", "Please select a task to mark as complete.")
+        
+image_path = PhotoImage(file=r"C:\Users\Deepika bavani S\OneDrive\Pictures\jpgtopngconverter-com.png")
+bg_image=tkinter.Label(root,image=image_path)
+bg_image.place(relheight=1,relwidth=1)   
+
+
+
+l=Label(root,text="TO DO LIST FOR REMINDER",font=('algerian',30),fg='black')
+l.pack(side=TOP,padx=10,pady=10)
+List_Frame=tkinter.Frame(root)
+List_Frame.pack()
+todo_box=tkinter.Listbox(List_Frame,height=12,width=50,bg='#FFFFF0')
+todo_box.pack(side=LEFT,padx=10,pady=10)
+Scroller=tkinter.Scrollbar(List_Frame)
+Scroller.pack(side=tkinter.RIGHT,fill=tkinter.Y)
+todo_box.config(yscrollcommand=Scroller.set)
+Scroller.config(command=todo_box.yview)
+
+l1=Label(root,text="Enter your tasks here:",font=('Cascadia Code Semibold',10),bg='#ADBDC9',fg='black')
+Entry_task=Entry(root,width=60,font=('Cascadia Code Semibold',10),bg='#ADBDC9')
+
+add_task_Button=tkinter.Button(root,text="ADD A TASK",font=('Cascadia Code Semibold',10),bg='#00FFFF',fg='black',
+                               width=30,command=add_task)
+
+delete_task_button=tkinter.Button(root,text="DELETE A TASK",font=('Cascadia Code Semibold',10),bg='#00FFFF',fg='black',
+                                  width=30,command=delete_task)
+
+
+save_task_Button=tkinter.Button(root,text="SAVE MY TASKS",font=('Cascadia Code Semibold',10),bg='#00FFFF',fg='black',
+                                width=30,command=save_tasks)
+button_quit = tkinter.Button(root, text="QUIT",font=('Cascadia Code Semibold',10),bg='#00FFFF',
+                             width=34, command=root.destroy)
+
+sort_task_button=tkinter.Button(root,text="SORT THE TASKS",font=('Cascadia Code Semibold',10),bg='#00FFFF',fg='black',
+                                width=30,command=sort_task)
+complete_button=tkinter.Button(root,text="MARK AS COMPLETE",font=('Cascadia Code Semibold',10),bg='#00FFFF',fg='black',
+                                width=30,command=mark_as_complete)
+
+button_quit.pack(side=BOTTOM,padx=10,pady=10)
+
+save_task_Button.pack(side=BOTTOM,padx=10,pady=10)
+delete_task_button.pack(side=BOTTOM,padx=10,pady=10)
+
+complete_button.pack(side=BOTTOM,padx=10,pady=10)
+sort_task_button.pack(side=BOTTOM,padx=10,pady=10)
+add_task_Button.pack(side=BOTTOM,padx=10,pady=10)
+
+l1.place(x=200,y=320)
+Entry_task.place(x=400,y=320)
+
+root.mainloop()
